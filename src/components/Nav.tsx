@@ -18,12 +18,15 @@ export default function Nav({ onOrder }: Props) {
   return (
     <header className={`nav${scrolled ? " is-scrolled" : ""}`}>
       <a className="brand" href="#top">
-        <span className="brand-monogram" aria-hidden="true">
+        {/* <span className="brand-monogram" aria-hidden="true">
           KB
         </span>
         <span className="brand-word">
            Kevin's bakes and cakes
-        </span>
+        </span> */}
+      <div className="logo-container">
+  <img src="/logo.png" alt="Kevin's Bakes and Cakes" />
+</div>
       </a>
 
       <nav className="nav-links" aria-label="Primary">

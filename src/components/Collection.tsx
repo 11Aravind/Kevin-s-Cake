@@ -7,7 +7,7 @@ import Arrow from "./Arrow";
 
 interface Props {
   reducedMotion: boolean;
-  onInquire: (cake: Cake) => void;
+  onInquire: (cake: Cake | "bespoke") => void;
 }
 
 export default function Collection({ reducedMotion, onInquire }: Props) {
@@ -44,7 +44,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
           },
         });
 
-        gsap.from(".card--2, .card--3", {
+        gsap.from(".card--2, .card--3, .card--4", {
           y: 74,
           opacity: 0,
           duration: 1,
@@ -89,7 +89,6 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
 
     if (
       !reducedMotion &&
-      !compact &&
       clone &&
       cardArt &&
       target &&
@@ -156,9 +155,9 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
       };
 
       flight = ScrollTrigger.create({
-        trigger: section,
+        trigger: section.querySelector(".cards") ?? section,
         start: "top bottom",
-        end: () => `+=${Math.round(window.innerHeight * 1.05)}`,
+        end: "top 28%",
         invalidateOnRefresh: true,
         onUpdate: (self) => apply(self.progress),
         onRefresh: (self) => apply(self.progress),
@@ -178,26 +177,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
 
   return (
     <section className="collection" id="collection" ref={sectionRef}>
-      <div className="collection-head">
-        <p className="eyebrow">
-          <span className="eyebrow-mark" aria-hidden="true" />
-          The collection · 03
-        </p>
-        <h2>
-          Three cakes,
-          <br />
-          <em>three moods.</em>
-        </h2>
-        <p className="collection-copy">
-          Each one baked to order, layered by hand and finished the morning it
-          leaves the atelier. Choose a cake — or tell us the occasion and
-          we&apos;ll take it from there.
-        </p>
-        <div className="collection-rule">
-          <span>Composed in small batches</span>
-          <span aria-hidden="true">(03)</span>
-        </div>
-      </div>
+     
 
       <div className="cards">
         {cakes.map((cake, index) => (
@@ -208,10 +188,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
               cardRefs.current[index] = element;
             }}
           >
-            <div className="card-top">
-              <span className="card-num">{String(index + 1).padStart(2, "0")}</span>
-              <span className="card-tag">{cake.cardTag}</span>
-            </div>
+           
 
             <div className="card-disc" style={{ background: cake.palette.disc }}>
               <span
@@ -229,7 +206,6 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
             <div className="card-body">
               <div className="card-title-row">
                 <h3>{cake.name}</h3>
-                <span className="card-price">{cake.price}</span>
               </div>
               <p className="card-blurb">{cake.blurb}</p>
               <div className="card-meta">
@@ -247,6 +223,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
             </div>
           </article>
         ))}
+
       </div>
 
       <div className="cards-foot">
@@ -255,7 +232,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
         <button
           className="link-btn"
           type="button"
-          onClick={() => onInquire(cakes[0])}
+          onClick={() => onInquire("bespoke")}
         >
           Not sure? Start an inquiry
           <Arrow />

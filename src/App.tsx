@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "./gsap";
-import { cakes, type Cake } from "./data";
+import { animationCakes, type Cake } from "./data";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Collection from "./components/Collection";
@@ -29,7 +29,9 @@ export default function App() {
   const reducedMotion = useReducedMotion();
   const [ready, setReady] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [inquiryCake, setInquiryCake] = useState<Cake | null>(null);
+  const [inquiryCake, setInquiryCake] = useState<Cake | "bespoke" | null>(
+    null,
+  );
   const revealRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -71,8 +73,8 @@ export default function App() {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const openInquiry = useCallback((cake?: Cake) => {
-    setInquiryCake(cake ?? cakes[0]);
+  const openInquiry = useCallback((cake?: Cake | "bespoke") => {
+    setInquiryCake(cake ?? animationCakes[0]);
     setInquiryOpen(true);
   }, []);
 
@@ -84,7 +86,7 @@ export default function App() {
         Skip to the collection
       </a>
 
-      <Nav onOrder={() => openInquiry(cakes[0])} />
+      <Nav onOrder={() => openInquiry(animationCakes[0])} />
 
       <main>
         <Hero
@@ -95,9 +97,9 @@ export default function App() {
 
         <Collection reducedMotion={reducedMotion} onInquire={openInquiry} />
 
-        <Atelier onInquire={() => openInquiry(cakes[0])} />
+        <Atelier onInquire={() => openInquiry(animationCakes[0])} />
 
-        <Footer onInquire={() => openInquiry(cakes[0])} />
+        <Footer onInquire={() => openInquiry(animationCakes[0])} />
       </main>
 
       <InquiryModal

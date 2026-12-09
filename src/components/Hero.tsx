@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "../gsap";
-import { cakeById, cakes, heroOrder, type Cake, type CakeId } from "../data";
+import { cakeById, animationCakes, heroOrder, type Cake, type CakeId } from "../data";
 import { useMediaQuery } from "../useMediaQuery";
 import CakeArt from "./CakeArt";
 import IngredientIcon from "./IngredientIcon";
@@ -81,7 +81,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
     gsap.set(chipsByCake.flat(), { autoAlpha: 0, scale: 0.55 });
     gsap.set(chipsByCake[0], { autoAlpha: 1, scale: 1 });
 
-    if (reducedMotion || compact) return;
+    if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
       const progressFill = root.querySelector<HTMLElement>(
@@ -89,24 +89,37 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
       );
 
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: root,
-          start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 3.2)}`,
-          pin: innerRef.current,
-          pinSpacing: true,
-          scrub: 0.6,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
+        scrollTrigger: compact
+          ? {
+              // Mobile/tablet: pin the inner for 2× viewport height so the
+              // 3-step cake swap has enough scroll room to play fully.
+              trigger: root,
+              start: "top top",
+              end: () => `+=${Math.round(window.innerHeight * 2)}`,
+              pin: innerRef.current,
+              pinSpacing: true,
+              scrub: 0.6,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            }
+          : {
+              trigger: root,
+              start: "top top",
+              end: () => `+=${Math.round(window.innerHeight * 3.2)}`,
+              pin: innerRef.current,
+              pinSpacing: true,
+              scrub: 0.6,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
       });
 
       for (let step = 0; step < 3; step += 1) {
         const at = step;
         const leaving = HERO_STATES_INDEX[step];
         const entering = HERO_STATES_INDEX[step + 1];
-        const leavingCakeIndex = cakes.findIndex((c) => c.id === leaving);
-        const enteringCakeIndex = cakes.findIndex((c) => c.id === entering);
+        const leavingCakeIndex = animationCakes.findIndex((c) => c.id === leaving);
+        const enteringCakeIndex = animationCakes.findIndex((c) => c.id === entering);
 
         tl.to(
           flavourEls[step],
@@ -133,7 +146,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
         );
 
         cakeEls.forEach((el, i) => {
-          const slot = SLOT[slotFor(i, step + 1)];
+          const slot = slotMap[slotFor(i, step + 1)];
           tl.to(
             el,
             {
@@ -410,7 +423,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
                 </text>
               </svg>
 
-              {cakes.map((cake, index) => (
+              {animationCakes.map((cake, index) => (
                 <div
                   className="stage-aura-layer"
                   key={`aura-${cake.id}`}
@@ -423,7 +436,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
               ))}
 
               <div className="cake-track">
-                {cakes.map((cake) => (
+                {animationCakes.map((cake) => (
                   <div
                     className="cake"
                     data-cake-id={cake.id}

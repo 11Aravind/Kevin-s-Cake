@@ -5,7 +5,7 @@ import Arrow from "./Arrow";
 
 interface Props {
   open: boolean;
-  cake: Cake | null;
+  cake: Cake | "bespoke" | null;
   onClose: () => void;
 }
 
@@ -61,7 +61,10 @@ export default function InquiryModal({ open, cake, onClose }: Props) {
     setErrors([]);
     setForm((current) => ({
       ...current,
-      cake: cake?.id ?? current.cake ?? cakes[0].id,
+      cake:
+        cake === "bespoke"
+          ? "bespoke"
+          : (cake?.id ?? current.cake ?? cakes[0].id),
     }));
     restoreFocus.current = document.activeElement as HTMLElement | null;
     const { overflow, paddingRight } = document.body.style;
@@ -253,7 +256,7 @@ export default function InquiryModal({ open, cake, onClose }: Props) {
                   >
                     {cakes.map((item) => (
                       <option value={item.id} key={item.id}>
-                        {item.name} — {item.price}
+                        {item.name}
                       </option>
                     ))}
                     <option value="bespoke">Something bespoke</option>
@@ -278,9 +281,8 @@ export default function InquiryModal({ open, cake, onClose }: Props) {
                   <div>
                     <strong>{selected.name}</strong>
                     <span>
-                      {selected.price} · {selected.serves}
+                      {selected.serves} · {selected.notes.join(" · ")}
                     </span>
-                    <span>{selected.notes.join(" · ")}</span>
                   </div>
                 </div>
               )}
