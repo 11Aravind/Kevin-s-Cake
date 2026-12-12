@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
 import Arrow from "./Arrow";
+import ThemeToggle from "./ThemeToggle";
+import type { Theme } from "../useTheme";
 
 interface Props {
+  theme: Theme;
+  onToggleTheme: () => void;
   onOrder: () => void;
 }
 
-export default function Nav({ onOrder }: Props) {
+export default function Nav({ theme, onToggleTheme, onOrder }: Props) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -37,6 +41,7 @@ export default function Nav({ onOrder }: Props) {
 
       <div className="nav-actions">
         <span className="nav-note">Baked to order</span>
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         <button className="btn btn--solid nav-cta" type="button" onClick={onOrder}>
           Order a cake
           <Arrow />

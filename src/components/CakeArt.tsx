@@ -1,7 +1,7 @@
 import type { CakeId } from "../data";
-import strwbaryImg from "../../assets/strwbary.webp";
-import mangoImg from "../../assets/mango.webp";
-import blackforestImg from "../../assets/blackforest.webp";
+import strwbaryImg from "/assets/strwbary.webp";
+import mangoImg from "/assets/mango.webp";
+import blackforestImg from "/assets/blackforest.webp";
 
 interface Props {
   variant: CakeId;

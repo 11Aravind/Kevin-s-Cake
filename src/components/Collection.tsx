@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "../gsap";
-import { cakes, type Cake } from "../data";
+import { cakesList, type Cake } from "../data";
 import { useMediaQuery } from "../useMediaQuery";
 import CakeArt from "./CakeArt";
 import Arrow from "./Arrow";
@@ -180,7 +180,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
      
 
       <div className="cards">
-        {cakes.map((cake, index) => (
+        {cakesList.map((cake, index) => (
           <article
             className={`card card--${index + 1}`}
             key={cake.id}
@@ -242,7 +242,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
       <div className="flight" ref={cloneRef} aria-hidden="true">
         <div
           className="cake-disc flight-disc"
-          style={{ background: cakes[0].palette.disc }}
+          style={{ background: cakesList[0].palette.disc }}
         >
           <div className="cake-art">
             <CakeArt variant="velvet" />
