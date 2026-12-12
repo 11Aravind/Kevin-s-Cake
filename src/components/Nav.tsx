@@ -43,7 +43,7 @@ export default function Nav({ theme, onToggleTheme, onOrder }: Props) {
         <span className="nav-note">Baked to order</span>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         <button className="btn btn--solid nav-cta" type="button" onClick={onOrder}>
-          Order a cake
+          Inquires Now
           <Arrow />
         </button>
       </div>

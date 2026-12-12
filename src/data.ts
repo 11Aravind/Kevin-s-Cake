@@ -80,8 +80,6 @@ export interface CardCake {
   name: string;
   image: string;
   description: string;
-  serves: string;
-  notes: string[];
 }
 
 export const cakesList: CardCake[] = [
@@ -89,58 +87,97 @@ export const cakesList: CardCake[] = [
     name: "Strawberry",
     image: "/assets/strwbary.webp",
     description: "Soft vanilla layers with strawberry cream and a fresh berry lift.",
-    serves: "Serves 10–12",
-    notes: ["Strawberry", "Cream", "Vanilla"],
   },
   {
     name: "Red Velvet",
     image: "/assets/4. Red Velvet.webp",
     description: "Cocoa-deep layers with silky cream cheese frosting and a soft velvet crumb.",
-    serves: "Serves 10–12",
-    notes: ["Cocoa", "Cream cheese", "Vanilla"],
   },
   {
     name: "Chocolate",
     image: "/assets/- Chocolate.webp",
     description: "Rich chocolate sponge layered with dark ganache for a deep, indulgent finish.",
-    serves: "Serves 10–12",
-    notes: ["Dark chocolate", "Ganache", "Cocoa"],
   },
   {
     name: "Butterscotch",
     image: "/assets/Butterscotch.webp",
     description: "Buttery caramel sponge, praline crunch and a smooth butterscotch cream.",
-    serves: "Serves 10–12",
-    notes: ["Caramel", "Praline", "Butterscotch"],
   },
   {
     name: "Black Forest",
     image: "/assets/blackforest.webp",
     description: "Chocolate sponge, whipped cream and cherries layered in a classic favorite.",
-    serves: "Serves 10–12",
-    notes: ["Chocolate", "Cherry", "Cream"],
   },
   {
     name: "White Forest",
     image: "/assets/White Forest.webp",
     description: "Vanilla sponge with white chocolate cream and a bright cherry finish.",
-    serves: "Serves 10–12",
-    notes: ["White chocolate", "Cherry", "Vanilla"],
   },
   {
     name: "Mango",
     image: "/assets/mango.webp",
     description: "Light sponge with mango cream and fresh tropical sweetness in every slice.",
-    serves: "Serves 10–12",
-    notes: ["Mango", "Fresh cream", "Vanilla"],
   },
   
   {
     name: "Vanilla Velvet",
     image: "/assets/Vanilla Velvet.webp",
     description: "Tender vanilla sponge with velvety cream frosting and a delicate finish.",
-    serves: "Serves 10–12",
-    notes: ["Vanilla bean", "Cream", "Soft sponge"],
+  },
+  {
+    name: "Blueberry",
+    image: "/assets/Blueberry.webp",
+    description: "Soft layers with blueberry compote and a light cream finish.",
+  },
+  {
+    name: "Caramel Coffee",
+    image: "/assets/Caramel -Coffee.webp",
+    description: "Coffee-kissed sponge with caramel cream and a warm, rich finish.",
+  },
+  {
+    name: "Choco Nut",
+    image: "/assets/Choco Nut.webp",
+    description: "Chocolate sponge loaded with crunchy nuts and smooth chocolate cream.",
+  },
+  {
+    name: "Chocolate Truffle",
+    image: "/assets/Chocolate Truffle.webp",
+    description: "Deep chocolate layers finished with silky truffle ganache.",
+  },
+  {
+    name: "Milky Nutty",
+    image: "/assets/Milky Nutty.webp",
+    description: "Milky cream layers with roasted nuts for a soft, crunchy bite.",
+  },
+  {
+    name: "Nutty Bubble",
+    image: "/assets/Nutty Bubble.webp",
+    description: "Light sponge with nutty crunch and playful chocolate bubble accents.",
+  },
+  {
+    name: "Pistachio",
+    image: "/assets/Pistachio.webp",
+    description: "Pistachio-flavored layers with smooth cream and a delicate nutty finish.",
+  },
+  {
+    name: "Rainbow",
+    image: "/assets/Rainbow.webp",
+    description: "Colorful vanilla layers with light cream for a bright celebration cake.",
+  },
+  {
+    name: "Spanish Delight",
+    image: "/assets/Spanish Delight.webp",
+    description: "A soft, creamy layered cake with a classic Spanish delight flavor.",
+  },
+  {
+    name: "Vancho",
+    image: "/assets/Vancho.webp",
+    description: "A vanilla and chocolate blend layered with smooth cream.",
+  },
+  {
+    name: "Vanilla Delight",
+    image: "/assets/Vanilla Delight.webp",
+    description: "Classic vanilla sponge with light cream and a simple, elegant finish.",
   },
 ];
 

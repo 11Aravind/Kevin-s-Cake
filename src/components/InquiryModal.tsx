@@ -277,7 +277,7 @@ export default function InquiryModal({ open, cake, onClose }: Props) {
                   <div>
                     <strong>{selected.name}</strong>
                     <span>
-                      {selected.serves} · {selected.notes.join(" · ")}
+                      {selected.description}
                     </span>
                   </div>
                 </div>

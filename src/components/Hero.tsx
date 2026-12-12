@@ -364,9 +364,9 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
                   />
                 </defs>
                 <text>
-                  <textPath href="#stage-stamp-path" startOffset="0%">
+                  {/* <textPath href="#stage-stamp-path" startOffset="0%">
                     MAISON VELVET · CAKE ATELIER · MADE BY HAND · SINCE 2019 ·
-                  </textPath>
+                  </textPath> */}
                 </text>
               </svg>
 
@@ -407,10 +407,6 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
               </div>
             </div>
 
-            <div className="stage-caption" aria-hidden="true">
-              <span>01 — 03</span>
-              <span>Hand-finished daily</span>
-            </div>
           </div>
         </div>
 
@@ -422,7 +418,10 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
             Scroll to explore
           </div>
           <div className="hero-foot-note">
-            Three cakes · Baked to order · Hyderabad
+           <span className="hero-scroll-line" aria-hidden="true">
+              <i />
+            </span>
+            Scroll to explore
           </div>
           <div className="hero-progress" aria-hidden="true">
             <span className="hero-progress-fill" />
