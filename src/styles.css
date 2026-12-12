@@ -151,41 +151,29 @@ a {
   position: relative;
   overflow: clip;
   background:
-    radial-gradient(
-      1100px 780px at 78% -8%,
+    radial-gradient(1100px 780px at 78% -8%,
       rgba(120, 52, 33, 0.24),
-      transparent 62%
-    ),
-    radial-gradient(
-      900px 720px at 4% 34%,
+      transparent 62%),
+    radial-gradient(900px 720px at 4% 34%,
       rgba(78, 24, 30, 0.18),
-      transparent 64%
-    ),
-    radial-gradient(
-      700px 560px at 50% 98%,
+      transparent 64%),
+    radial-gradient(700px 560px at 50% 98%,
       rgba(210, 168, 110, 0.05),
-      transparent 70%
-    ),
+      transparent 70%),
     var(--bg);
 }
 
 html[data-theme="light"] .page {
   background:
-    radial-gradient(
-      1100px 780px at 78% -8%,
+    radial-gradient(1100px 780px at 78% -8%,
       rgba(214, 150, 110, 0.2),
-      transparent 62%
-    ),
-    radial-gradient(
-      900px 720px at 4% 34%,
+      transparent 62%),
+    radial-gradient(900px 720px at 4% 34%,
       rgba(196, 120, 120, 0.12),
-      transparent 64%
-    ),
-    radial-gradient(
-      700px 560px at 50% 98%,
+      transparent 64%),
+    radial-gradient(700px 560px at 50% 98%,
       rgba(168, 109, 47, 0.08),
-      transparent 70%
-    ),
+      transparent 70%),
     var(--bg);
 }
 
@@ -294,7 +282,7 @@ html[data-theme="light"] .page {
 }
 
 .btn--solid {
-  background: var(--ink);
+  background: var(--gold);
   color: var(--on-solid);
 }
 
@@ -370,16 +358,16 @@ html[data-theme="light"] .page {
 }
 
 html[data-theme="light"] .btn--whatsapp {
-  background: linear-gradient(180deg, rgba(37, 211, 102, 0.16), rgba(37, 211, 102, 0.1));
-  color: #166b3a;
+  background: var(--gold);
+  color: var(--bg);
   border-color: rgba(22, 107, 58, 0.22);
   box-shadow: 0 10px 24px rgba(31, 26, 20, 0.06);
 }
 
 html[data-theme="light"] .btn--whatsapp:hover {
-  background: linear-gradient(180deg, rgba(37, 211, 102, 0.22), rgba(37, 211, 102, 0.14));
-  color: #0f5a30;
-  border-color: rgba(22, 107, 58, 0.35);
+  background: var(--gold);
+  color: var(--bg);
+  /* border-color: rgba(22, 107, 58, 0.35); */
 }
 
 .link-btn {
@@ -444,6 +432,7 @@ html[data-theme="light"] .btn--whatsapp:hover {
   gap: 12px;
   text-decoration: none;
 }
+
 .logo-container {
   width: clamp(90px, 14vw, 140px);
   flex: none;
@@ -472,11 +461,9 @@ html[data-theme="light"] .btn--whatsapp:hover {
   font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--gold);
-  background: radial-gradient(
-    circle at 34% 28%,
-    rgba(210, 168, 110, 0.16),
-    transparent 70%
-  );
+  background: radial-gradient(circle at 34% 28%,
+      rgba(210, 168, 110, 0.16),
+      transparent 70%);
 }
 
 .brand-word {
@@ -618,6 +605,71 @@ html[data-theme="light"] .btn--whatsapp:hover {
   color: var(--ink-dim);
   font-size: clamp(13.5px, 1.06vw, 15.5px);
   line-height: 1.72;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: clamp(20px, 3.2vh, 32px);
+}
+
+.hero-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-dim);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.3s var(--ease-out);
+}
+
+.hero-watch:hover {
+  color: var(--gold);
+}
+
+.hero-watch-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--gold);
+}
+
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 0;
+  list-style: none;
+  margin: clamp(22px, 3.6vh, 40px) 0 0;
+  padding: 0;
+  color: var(--ink-dim);
+  font-size: 14px;
+}
+
+.hero-features li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+}
+
+.hero-features li+li {
+  border-left: 1px solid var(--line);
+}
+
+.hero-features li:first-child {
+  padding-left: 0;
+}
+
+.hero-features svg {
+  color: var(--gold);
+  flex-shrink: 0;
 }
 
 .hero-flavours {
@@ -762,12 +814,10 @@ html[data-theme="light"] .btn--whatsapp:hover {
 .stage-glow {
   position: absolute;
   inset: -20%;
-  background: radial-gradient(
-    circle at 50% 48%,
-    rgba(210, 168, 110, 0.15),
-    rgba(120, 48, 34, 0.08) 44%,
-    transparent 68%
-  );
+  background: radial-gradient(circle at 50% 48%,
+      rgba(210, 168, 110, 0.15),
+      rgba(120, 48, 34, 0.08) 44%,
+      transparent 68%);
   filter: blur(12px);
   pointer-events: none;
 }
@@ -874,12 +924,10 @@ html[data-theme="light"] .btn--whatsapp:hover {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 32% 22%,
-    rgba(255, 255, 255, 0.18),
-    rgba(255, 255, 255, 0.03) 40%,
-    transparent 62%
-  );
+  background: radial-gradient(circle at 32% 22%,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.03) 40%,
+      transparent 62%);
   mix-blend-mode: screen;
   pointer-events: none;
 }
@@ -898,12 +946,9 @@ html[data-theme="light"] .btn--whatsapp:hover {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background:
-    radial-gradient(
-      circle at 50% 42%,
-      rgba(8, 5, 4, 0.28),
-      rgba(8, 5, 4, 0.78) 76%
-    );
+  background: radial-gradient(circle at 50% 42%,
+      rgba(246, 236, 226, 0.22),
+      rgba(246, 236, 226, 0.62) 78%);
   pointer-events: none;
 }
 
@@ -1062,16 +1107,15 @@ html[data-theme="light"] .btn--whatsapp:hover {
   position: absolute;
   inset: 0 var(--pad) auto;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(244, 234, 217, 0.14),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(244, 234, 217, 0.14),
+      transparent);
 }
 
 .collection-head,
 .cards,
+.collection-more,
 .cards-foot {
   width: 100%;
   max-width: var(--maxw);
@@ -1217,13 +1261,11 @@ html[data-theme="light"] .btn--whatsapp:hover {
 }
 
 .card-disc--bespoke {
-  background: radial-gradient(
-    circle at 50% 38%,
-    #2c2317 0%,
-    #191309 46%,
-    #0e0b06 76%,
-    #0a0805 100%
-  );
+  background: radial-gradient(circle at 50% 38%,
+      #2c2317 0%,
+      #191309 46%,
+      #0e0b06 76%,
+      #0a0805 100%);
   box-shadow:
     inset 0 0 0 1px rgba(244, 234, 217, 0.16),
     inset 0 40px 90px rgba(0, 0, 0, 0.35),
@@ -1299,6 +1341,39 @@ html[data-theme="light"] .btn--whatsapp:hover {
   color: var(--ink-dim);
   font-size: 12.5px;
   line-height: 1.7;
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card--extra {
+  animation: card-reveal 0.35s var(--ease-out) both;
+}
+
+.collection-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(32px, 5vh, 48px);
+}
+
+.collection-more-btn {
+  padding: 14px 28px;
+}
+
+.collection-more-btn .arrow {
+  transform: rotate(90deg);
+}
+
+.collection-more-btn:hover .arrow {
+  transform: rotate(90deg) translateX(3px);
 }
 
 .card-meta {
@@ -1478,7 +1553,7 @@ html[data-theme="light"] .btn--whatsapp:hover {
   font-style: italic;
 }
 
-.atelier-body > p {
+.atelier-body>p {
   max-width: 46ch;
   color: var(--ink-dim);
   font-size: 13.5px;
@@ -1511,6 +1586,299 @@ html[data-theme="light"] .btn--whatsapp:hover {
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--ink-faint);
+}
+
+/* ---------- location & offerings ---------- */
+
+.location-section {
+  position: relative;
+  padding: clamp(64px, 10vh, 120px) var(--pad);
+  border-top: 1px solid var(--line);
+}
+
+.location-wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.location-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(20px, 3vw, 60px);
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.location-head h2 {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.location-head h2 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.location-copy {
+  max-width: 42ch;
+  padding-bottom: 4px;
+  color: var(--ink-dim);
+  font-size: clamp(13px, 1vw, 14.5px);
+  line-height: 1.75;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(24px, 3vw, 44px);
+  margin-top: clamp(32px, 5vh, 52px);
+  align-items: stretch;
+}
+
+.location-offerings {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.offerings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.offering-card {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.025),
+    rgba(255, 255, 255, 0.008)
+  );
+  transition:
+    border-color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.offering-card:hover {
+  border-color: var(--gold-soft);
+  transform: translateY(-2px);
+}
+
+.offering-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--gold);
+}
+
+.offering-card h3 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.35vw, 1.32rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.offering-card p {
+  margin-top: 8px;
+  color: var(--ink-dim);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.location-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--input-bg);
+}
+
+.location-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.location-meta-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.location-meta-value {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.location-phones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.location-phones a {
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.location-phones a:hover {
+  color: var(--gold);
+}
+
+.location-map-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 290px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    border-color 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+}
+
+.location-map-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.34);
+}
+
+.location-map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--line-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 65% 40%, black 15%, transparent 78%);
+  pointer-events: none;
+}
+
+.location-map-glow {
+  position: absolute;
+  inset: -20% -20% auto auto;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.location-map-top,
+.location-map-body,
+.location-map-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.location-map-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.location-map-badge {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--chip-bg);
+}
+
+.location-map-pin {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-soft);
+  color: var(--gold);
+  background: var(--chip-bg);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.location-map-card:hover .location-map-pin {
+  transform: scale(1.08);
+}
+
+.location-map-pin svg {
+  width: 20px;
+  height: 20px;
+}
+
+.location-map-eyebrow {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.location-map-body h3 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.1vw, 1.95rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.location-map-body p {
+  margin-top: 6px;
+  color: var(--ink-dim);
+  font-size: 13.5px;
+}
+
+.location-map-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--gold-soft);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.location-map-card:hover .location-map-foot .arrow {
+  transform: translateX(4px);
 }
 
 /* ---------- footer ---------- */
@@ -1676,11 +2044,9 @@ html[data-theme="light"] .btn--whatsapp:hover {
   overscroll-behavior: contain;
   padding: clamp(26px, 3.4vw, 44px);
   background:
-    radial-gradient(
-      600px 320px at 82% -10%,
+    radial-gradient(600px 320px at 82% -10%,
       rgba(120, 54, 34, 0.28),
-      transparent 70%
-    ),
+      transparent 70%),
     var(--panel);
   border: 1px solid rgba(244, 234, 217, 0.14);
   border-radius: 3px;
@@ -1747,7 +2113,7 @@ html[data-theme="light"] .btn--whatsapp:hover {
   color: var(--gold);
 }
 
-.modal-head > p:last-child {
+.modal-head>p:last-child {
   margin-top: 12px;
   color: var(--ink-dim);
   font-size: 12.5px;
@@ -2048,10 +2414,12 @@ html[data-theme="light"] .btn--whatsapp:hover {
 }
 
 @keyframes floaty {
+
   0%,
   100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
+
   50% {
     transform: translate3d(0, -9px, 0) rotate(-1.2deg);
   }
@@ -2068,14 +2436,17 @@ html[data-theme="light"] .btn--whatsapp:hover {
     transform: scaleX(0);
     transform-origin: left;
   }
+
   45% {
     transform: scaleX(1);
     transform-origin: left;
   }
+
   55% {
     transform: scaleX(1);
     transform-origin: right;
   }
+
   100% {
     transform: scaleX(0);
     transform-origin: right;
@@ -2152,15 +2523,15 @@ html[data-theme="light"] .btn--whatsapp:hover {
 
   .hero-inner {
     height: 100svh;
-    min-height: 560px;
-    padding: 96px var(--pad) 16px;
+    min-height: 600px;
+    padding: 104px var(--pad) 20px;
     overflow: clip;
   }
 
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    align-items: start;
+    gap: clamp(18px, 3vh, 28px);
+    align-content: center;
   }
 
   .hero-copy-col {
@@ -2169,20 +2540,25 @@ html[data-theme="light"] .btn--whatsapp:hover {
   }
 
   .stage {
+    --cake: clamp(148px, 38vw, 210px);
     order: 0;
-    width: min(56vw, 260px);
+    width: min(68vw, 280px);
     margin-inline: auto;
-    margin-bottom: 8px;
+    margin-block: 4px;
   }
 
   .hero-title {
     font-size: clamp(2.1rem, 7.8vw, 3rem);
-    margin-top: 10px;
+    margin-top: 12px;
   }
 
   .hero-copy {
     font-size: 13px;
-    margin-top: 10px;
+    margin-top: 12px;
+  }
+
+  .hero-actions {
+    margin-top: 18px;
   }
 
   .hero-flavours {
@@ -2190,7 +2566,8 @@ html[data-theme="light"] .btn--whatsapp:hover {
   }
 
   .hero-foot {
-    margin-top: 20px;
+    margin-top: 18px;
+    padding-top: 16px;
   }
 
   .hero-foot-note,
@@ -2257,6 +2634,15 @@ html[data-theme="light"] .btn--whatsapp:hover {
     gap: 28px;
   }
 
+  .location-head,
+  .location-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offerings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 28px;
@@ -2288,11 +2674,13 @@ html[data-theme="light"] .btn--whatsapp:hover {
   }
 
   .hero-inner {
-    padding-top: 88px;
+    padding-top: 98px;
+    padding-bottom: 18px;
   }
 
   .stage {
-    width: min(54vw, 220px);
+    --cake: clamp(136px, 36vw, 176px);
+    width: min(64vw, 236px);
   }
 
   .hero-title {
@@ -2327,6 +2715,10 @@ html[data-theme="light"] .btn--whatsapp:hover {
 
   .atelier-seal {
     display: none;
+  }
+
+  .offerings-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .footer-grid {
@@ -2377,9 +2769,16 @@ html[data-theme="light"] .btn--whatsapp:hover {
 @media (max-width: 480px) {
   .cards {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 360px;
+    max-width: min(360px, calc(100% - 2 * var(--pad)));
     margin-inline: auto;
     gap: 36px;
+    padding-inline: 12px;
+    box-sizing: border-box;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
   }
 
   .collection {
@@ -2463,16 +2862,19 @@ html[data-theme="light"] .btn--whatsapp:hover {
     background-color 0.35s var(--ease-out),
     transform 0.35s var(--ease-out);
 }
+
 .theme-toggle:hover {
   border-color: var(--gold);
   color: var(--gold);
   transform: translateY(-1px);
 }
+
 .theme-toggle-icons {
   position: relative;
   width: 18px;
   height: 18px;
 }
+
 .theme-icon {
   position: absolute;
   inset: 0;
@@ -2480,18 +2882,22 @@ html[data-theme="light"] .btn--whatsapp:hover {
   height: 18px;
   transition: opacity 0.35s ease, transform 0.45s var(--ease-out);
 }
+
 .theme-icon--sun {
   opacity: 0;
   transform: scale(0.55) rotate(-90deg);
 }
+
 .theme-icon--moon {
   opacity: 1;
   transform: scale(1) rotate(0deg);
 }
+
 html[data-theme="light"] .theme-icon--sun {
   opacity: 1;
   transform: scale(1) rotate(0deg);
 }
+
 html[data-theme="light"] .theme-icon--moon {
   opacity: 0;
   transform: scale(0.55) rotate(90deg);
@@ -2501,56 +2907,70 @@ html[data-theme="light"] .theme-icon--moon {
 html[data-theme="light"] .grain {
   opacity: 0.03;
 }
+
 html[data-theme="light"] .stage-ring--solid {
   border-color: rgba(42, 30, 22, 0.12);
   box-shadow: inset 0 0 60px rgba(42, 30, 22, 0.05);
 }
+
 html[data-theme="light"] .stage-ring--dashed {
   border-color: color-mix(in srgb, var(--gold) 35%, transparent);
 }
+
 html[data-theme="light"] .cake-sheen {
-  background: radial-gradient(
-    circle at 32% 22%,
-    rgba(255, 255, 255, 0.45),
-    rgba(255, 255, 255, 0.08) 40%,
-    transparent 62%
-  );
+  background: radial-gradient(circle at 32% 22%,
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0.08) 40%,
+      transparent 62%);
 }
+
 html[data-theme="light"] .cake-veil {
-  background: radial-gradient(
-    circle at 50% 42%,
-    rgba(42, 30, 22, 0.08),
-    rgba(42, 30, 22, 0.28) 76%
-  );
+  background: radial-gradient(circle at 50% 42%,
+      rgba(42, 30, 22, 0.08),
+      rgba(42, 30, 22, 0.28) 76%);
 }
+
 html[data-theme="light"] .card-glow {
   opacity: 0.35;
 }
+
 html[data-theme="light"] .card-disc--bespoke {
-  background: radial-gradient(
-    circle at 50% 38%,
-    #efe2cc 0%,
-    #e4d2b3 46%,
-    #d8c39f 76%,
-    #cfb98f 100%
-  );
+  background: radial-gradient(circle at 50% 38%,
+      #efe2cc 0%,
+      #e4d2b3 46%,
+      #d8c39f 76%,
+      #cfb98f 100%);
 }
+
 html[data-theme="light"] .modal-panel {
   background:
-    radial-gradient(
-      600px 320px at 82% -10%,
+    radial-gradient(600px 320px at 82% -10%,
       rgba(214, 150, 110, 0.18),
-      transparent 70%
-    ),
+      transparent 70%),
     var(--panel);
   box-shadow: 0 30px 90px rgba(42, 30, 22, 0.18);
 }
+
 html[data-theme="light"] .chip-inner {
   box-shadow: 0 12px 28px rgba(42, 30, 22, 0.12);
 }
+
 html[data-theme="light"] .btn--ghost:hover {
   background: rgba(42, 30, 22, 0.03);
 }
+
+html[data-theme="light"] .offering-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 242, 0.88),
+    rgba(255, 250, 242, 0.58)
+  );
+}
+
+html[data-theme="light"] .location-map-card:hover {
+  box-shadow: 0 22px 46px rgba(42, 30, 22, 0.12);
+}
+
 html[data-theme="light"] .footer-wordmark {
   -webkit-text-stroke: 1px rgba(42, 30, 22, 0.12);
 }

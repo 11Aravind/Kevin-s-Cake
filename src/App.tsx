@@ -6,6 +6,7 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Collection from "./components/Collection";
 import Atelier from "./components/Atelier";
+import LocationSection from "./components/LocationSection";
 import Footer from "./components/Footer";
 import InquiryModal from "./components/InquiryModal";
 
@@ -111,6 +112,8 @@ export default function App() {
         <Collection reducedMotion={reducedMotion} onInquire={openInquiry} />
 
         <Atelier onInquire={() => openInquiry(cakesList[0])} />
+
+        <LocationSection />
 
         <Footer onInquire={() => openInquiry(cakesList[0])} />
       </main>

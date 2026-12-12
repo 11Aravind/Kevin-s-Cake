@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "../gsap";
 import { cakesList, type CardCake } from "../data";
 import { useMediaQuery } from "../useMediaQuery";
@@ -10,6 +10,7 @@ interface Props {
 }
 
 const WHATSAPP_NUMBER = "918848310248";
+const INITIAL_VISIBLE_CAKES = 8;
 
 function enquireOnWhatsApp(cake: CardCake) {
   const imageUrl = new URL(cake.image, window.location.origin).toString();
@@ -23,6 +24,12 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
   const cloneRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const compact = useMediaQuery("(max-width: 900px)");
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleCakes = showAll
+    ? cakesList
+    : cakesList.slice(0, INITIAL_VISIBLE_CAKES);
+  const remainingCount = Math.max(0, cakesList.length - INITIAL_VISIBLE_CAKES);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -169,9 +176,9 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
   return (
     <section className="collection" id="collection" ref={sectionRef}>
       <div className="cards">
-        {cakesList.map((cake, index) => (
+        {visibleCakes.map((cake, index) => (
           <article
-            className={`card card--${index + 1}`}
+            className={`card card--${index + 1}${index >= INITIAL_VISIBLE_CAKES ? " card--extra" : ""}`}
             key={cake.name}
             ref={(element) => {
               cardRefs.current[index] = element;
@@ -221,7 +228,20 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
         ))}
       </div>
 
-      <div className="cards-foot">
+      {!showAll && remainingCount > 0 && (
+        <div className="collection-more">
+          <button
+            className="btn btn--ghost collection-more-btn"
+            type="button"
+            onClick={() => setShowAll(true)}
+          >
+            See more ({remainingCount} more)
+            <Arrow />
+          </button>
+        </div>
+      )}
+
+      {/* <div className="cards-foot">
         <span>Each cake serves 10–14</span>
         <span>48 hours&apos; notice for bespoke orders</span>
         <button
@@ -232,7 +252,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
           Not sure? Start an inquiry
           <Arrow />
         </button>
-      </div>
+      </div> */}
 
       <div className="flight" ref={cloneRef} aria-hidden="true">
         <div className="cake-disc flight-disc">

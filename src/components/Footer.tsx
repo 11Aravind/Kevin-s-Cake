@@ -4,6 +4,8 @@ interface Props {
   onInquire: () => void;
 }
 
+const GOOGLE_MAPS_URL = "https://share.google/tp68KYR1WJFXTHQUb";
+
 export default function Footer({ onInquire }: Props) {
   return (
     <footer className="footer" id="contact">
@@ -26,48 +28,58 @@ export default function Footer({ onInquire }: Props) {
       <div className="footer-grid">
         <div className="footer-brand">
           <span className="brand-monogram" aria-hidden="true">
-            MV
+            KB
           </span>
           <p>
-            A small-batch cake atelier, making layer cakes with a little more
-            drama than strictly necessary.
+            Kevin&apos;s Bakes &amp; Cakes — birthday &amp; anniversary cakes,
+            pastries, doughnuts and cookies baked fresh at Muthupilakkadu East
+            P.O.
           </p>
         </div>
 
         <div>
-          <h3>Atelier</h3>
-          <p>
-            12 Rose Lane
+          <h3>Location</h3>
+          <a
+            href={GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Kevin&apos;s Bakes &amp; Cakes
             <br />
-            Banjara Hills
-            <br />
-            Hyderabad 500034
-          </p>
+            Muthupilakkadu East P.O
+          </a>
+          <a
+            href={GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Google Maps ↗
+          </a>
         </div>
 
         <div>
           <h3>Contact</h3>
-          <a href="mailto:hello@maisonvelvet.in">hello@maisonvelvet.in</a>
-          <a href="tel:+919849000000">+91 98490 00000</a>
-          <span>Wed–Sun · 10am–7pm</span>
+          <a href="tel:+919061696736">+91 90616 96736</a>
+          <a href="tel:+919946972228">+91 99469 72228</a>
+          <span>FSSAI Reg. No: 21322142000332</span>
         </div>
 
         <div>
-          <h3>Follow</h3>
-          <a href="#contact">Instagram</a>
-          <a href="#contact">Pinterest</a>
-          <a href="#contact">Journal</a>
+          <h3>Specialties</h3>
+          <span>Birthday &amp; Anniversary Cakes</span>
+          <span>Pastries · Doughnuts · Cookies</span>
+          <a href="#collection">Browse cakes</a>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <span>© 2026 Maison Velvet</span>
-        <span>Baked in Hyderabad, with butter</span>
+        <span>© 2026 Kevin&apos;s Bakes &amp; Cakes</span>
+        <span>Muthupilakkadu East P.O</span>
         <a href="#top">Back to top ↑</a>
       </div>
 
       <div className="footer-wordmark" aria-hidden="true">
-        MAISON VELVET
+        KEVIN&apos;S BAKES
       </div>
     </footer>
   );

@@ -4,6 +4,7 @@ import { cakeById, animationCakes, heroOrder, type Cake, type CakeId } from "../
 import { useMediaQuery } from "../useMediaQuery";
 import CakeArt from "./CakeArt";
 import Arrow from "./Arrow";
+import EnquireButton from "./EnquireButton";
 
 interface Props {
   ready: boolean;
@@ -18,14 +19,14 @@ const SLOT: Record<
   { xPercent: number; scale: number; zIndex: number; veil: number }
 > = {
   center: { xPercent: 0, scale: 1, zIndex: 3, veil: 0 },
-  left: { xPercent: -74, scale: 0.54, zIndex: 1, veil: 0.5 },
-  right: { xPercent: 74, scale: 0.54, zIndex: 1, veil: 0.5 },
+  left: { xPercent: -74, scale: 0.54, zIndex: 1, veil: 0.7 },
+  right: { xPercent: 74, scale: 0.54, zIndex: 1, veil: 0.7 },
 };
 
 const COMPACT_SLOT: typeof SLOT = {
   center: { xPercent: 0, scale: 1, zIndex: 3, veil: 0 },
-  left: { xPercent: -60, scale: 0.36, zIndex: 1, veil: 0.55 },
-  right: { xPercent: 60, scale: 0.36, zIndex: 1, veil: 0.55 },
+  left: { xPercent: -66, scale: 0.36, zIndex: 1, veil: 0.75 },
+  right: { xPercent: 66, scale: 0.36, zIndex: 1, veil: 0.75 },
 };
 
 const HERO_STATES: CakeId[] = [...heroOrder, "velvet"];
@@ -339,6 +340,11 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
               Crafted with love, made to celebrate your special moments.
             </p>
 
+            <div className="hero-actions">
+
+              <EnquireButton onClick={() => onInquire(animationCakes[0])} />
+
+            </div>
 
           </div>
 
