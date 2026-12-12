@@ -90,27 +90,27 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
       const tl = gsap.timeline({
         scrollTrigger: compact
           ? {
-              // Mobile/tablet: pin the inner for 2× viewport height so the
-              // 3-step cake swap has enough scroll room to play fully.
-              trigger: root,
-              start: "top top",
-              end: () => `+=${Math.round(window.innerHeight * 2)}`,
-              pin: innerRef.current,
-              pinSpacing: true,
-              scrub: 0.6,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            }
+            // Mobile/tablet: pin the inner for 2× viewport height so the
+            // 3-step cake swap has enough scroll room to play fully.
+            trigger: root,
+            start: "top top",
+            end: () => `+=${Math.round(window.innerHeight * 2)}`,
+            pin: innerRef.current,
+            pinSpacing: true,
+            scrub: 0.6,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          }
           : {
-              trigger: root,
-              start: "top top",
-              end: () => `+=${Math.round(window.innerHeight * 3.2)}`,
-              pin: innerRef.current,
-              pinSpacing: true,
-              scrub: 0.6,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
+            trigger: root,
+            start: "top top",
+            end: () => `+=${Math.round(window.innerHeight * 3.2)}`,
+            pin: innerRef.current,
+            pinSpacing: true,
+            scrub: 0.6,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
       });
 
       for (let step = 0; step < 3; step += 1) {
@@ -321,7 +321,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
           <div className="hero-copy-col">
             <p className="eyebrow hero-eyebrow">
               <span className="eyebrow-mark" aria-hidden="true" />
-              Cake atelier · Hyderabad · Est. 2019
+              Cake · Sweets · More
             </p>
 
             <h1 className="hero-title">
@@ -336,11 +336,10 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
             </h1>
 
             <p className="hero-copy">
-              Small-batch layer cakes, composed by hand and finished with a
-              little drama. Choose your muse — we&apos;ll bring the occasion.
+              Crafted with love, made to celebrate your special moments.
             </p>
 
-           
+
           </div>
 
           <div className="stage" ref={stageRef}>
@@ -392,7 +391,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
                   >
                     <div
                       className="cake-disc"
-                      // style={{ background: cake.palette.disc }}
+                    // style={{ background: cake.palette.disc }}
                     >
                       <div className="cake-art">
                         <CakeArt variant={cake.id} />
@@ -418,7 +417,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
             Scroll to explore
           </div>
           <div className="hero-foot-note">
-           <span className="hero-scroll-line" aria-hidden="true">
+            <span className="hero-scroll-line" aria-hidden="true">
               <i />
             </span>
             Scroll to explore
