@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "./gsap";
-import { animationCakes, type Cake } from "./data";
+import { animationCakes, cakesList } from "./data";
 import { useTheme } from "./useTheme";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -31,8 +31,8 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [ready, setReady] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [inquiryCake, setInquiryCake] = useState<Cake | "bespoke" | null>(
-    null,
+  const [inquiryCake, setInquiryCake] = useState<string | "bespoke">(
+    cakesList[0].name,
   );
   const revealRef = useRef<HTMLDivElement>(null);
 
@@ -75,10 +75,17 @@ export default function App() {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const openInquiry = useCallback((cake?: Cake | "bespoke") => {
-    setInquiryCake(cake ?? animationCakes[0]);
-    setInquiryOpen(true);
-  }, []);
+  const openInquiry = useCallback(
+    (cake?: { name: string } | "bespoke" | null) => {
+      if (cake === "bespoke") {
+        setInquiryCake("bespoke");
+      } else {
+        setInquiryCake(cake?.name ?? cakesList[0].name);
+      }
+      setInquiryOpen(true);
+    },
+    [],
+  );
 
   const closeInquiry = useCallback(() => setInquiryOpen(false), []);
 
@@ -91,7 +98,7 @@ export default function App() {
       <Nav
         theme={theme}
         onToggleTheme={toggleTheme}
-        onOrder={() => openInquiry(animationCakes[0])}
+        onOrder={() => openInquiry(cakesList[0])}
       />
 
       <main>
@@ -103,9 +110,9 @@ export default function App() {
 
         <Collection reducedMotion={reducedMotion} onInquire={openInquiry} />
 
-        <Atelier onInquire={() => openInquiry(animationCakes[0])} />
+        <Atelier onInquire={() => openInquiry(cakesList[0])} />
 
-        <Footer onInquire={() => openInquiry(animationCakes[0])} />
+        <Footer onInquire={() => openInquiry(cakesList[0])} />
       </main>
 
       <InquiryModal

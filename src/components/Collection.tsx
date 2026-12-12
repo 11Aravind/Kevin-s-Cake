@@ -1,13 +1,21 @@
-import { useEffect, useRef } from "react";
+﻿import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "../gsap";
-import { cakesList, type Cake } from "../data";
+import { cakesList, type CardCake } from "../data";
 import { useMediaQuery } from "../useMediaQuery";
-import CakeArt from "./CakeArt";
 import Arrow from "./Arrow";
 
 interface Props {
   reducedMotion: boolean;
-  onInquire: (cake: Cake | "bespoke") => void;
+  onInquire: (cake: CardCake | "bespoke") => void;
+}
+
+const WHATSAPP_NUMBER = "918848310248";
+
+function enquireOnWhatsApp(cake: CardCake) {
+  const imageUrl = new URL(cake.image, window.location.origin).toString();
+  const message = `Hi, I would like to enquire about this cake.\n\nCake: ${cake.name}\nImage: ${imageUrl}`;
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 export default function Collection({ reducedMotion, onInquire }: Props) {
@@ -20,7 +28,12 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
     const section = sectionRef.current;
     if (!section) return;
     const clone = cloneRef.current;
-    const cardOne = cardRefs.current[0];
+    const heroImage = "/assets/strwbary.webp"; // matches the hero velvet cake visual
+    const targetIndex = Math.max(
+      0,
+      cakesList.findIndex((cake) => cake.image === heroImage),
+    );
+    const cardOne = cardRefs.current[targetIndex];
     const cardArt = cardOne?.querySelector<HTMLElement>(".card-art");
     const target = cardOne?.querySelector<HTMLElement>(".card-disc");
     const heroCake = document.querySelector<HTMLElement>(
@@ -31,24 +44,11 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
 
     const ctx = gsap.context(() => {
       if (!reducedMotion) {
-        gsap.from(".collection-head > *", {
-          y: 46,
+        gsap.from(".card", {
+          y: 56,
           opacity: 0,
           duration: 0.9,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 74%",
-            toggleActions: "play none none reverse",
-          },
-        });
-
-        gsap.from(".card--2, .card--3, .card--4", {
-          y: 74,
-          opacity: 0,
-          duration: 1,
-          stagger: 0.12,
+          stagger: 0.1,
           ease: "power3.out",
           scrollTrigger: {
             trigger: ".cards",
@@ -58,7 +58,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
         });
 
         gsap.from(".cards-foot > *", {
-          y: 24,
+          y: 20,
           opacity: 0,
           duration: 0.8,
           stagger: 0.08,
@@ -72,7 +72,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
       }
     }, section);
 
-    let flight: ScrollTrigger | undefined;
+    let flight: { kill: () => void } | undefined;
 
     const reset = () => {
       if (clone) {
@@ -87,14 +87,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
       if (cardArt) cardArt.style.opacity = "1";
     };
 
-    if (
-      !reducedMotion &&
-      clone &&
-      cardArt &&
-      target &&
-      heroCake &&
-      source
-    ) {
+    if (!reducedMotion && clone && cardArt && target && heroCake && source) {
       cardArt.style.opacity = "0";
       clone.style.display = "none";
 
@@ -118,9 +111,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
 
         if (!targetRect.width) return;
 
-        // The hero cake keeps its pinned viewport position once the pin ends
-        // only in the document; derive that resting rect so the handoff stays
-        // correct even if a fast scroll skips the first frames of the flight.
+        // Keep the resting position stable after the hero pin ends.
         const liveRect = source.getBoundingClientRect();
         const innerRect = heroInner?.getBoundingClientRect();
         const startRect = {
@@ -154,7 +145,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
         clone.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(${scale})`;
       };
 
-      flight = ScrollTrigger.create({
+      const st = ScrollTrigger.create({
         trigger: section.querySelector(".cards") ?? section,
         start: "top bottom",
         end: "top 28%",
@@ -162,8 +153,8 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
         onUpdate: (self) => apply(self.progress),
         onRefresh: (self) => apply(self.progress),
       });
-
-      apply(flight.progress);
+      flight = st;
+      apply(st.progress);
     } else {
       reset();
     }
@@ -177,27 +168,24 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
 
   return (
     <section className="collection" id="collection" ref={sectionRef}>
-     
-
       <div className="cards">
         {cakesList.map((cake, index) => (
           <article
             className={`card card--${index + 1}`}
-            key={cake.id}
+            key={cake.name}
             ref={(element) => {
               cardRefs.current[index] = element;
             }}
           >
-           
-
-            <div className="card-disc" style={{ background: cake.palette.disc }}>
-              <span
-                className="card-glow"
-                style={{ background: cake.palette.glow }}
-                aria-hidden="true"
-              />
+            <div className="card-disc">
               <div className="card-art">
-                <CakeArt variant={cake.id} />
+                <img
+                  src={cake.image}
+                  alt={cake.name}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
               </div>
               <span className="cake-sheen" aria-hidden="true" />
               <span className="cake-rim" aria-hidden="true" />
@@ -207,7 +195,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
               <div className="card-title-row">
                 <h3>{cake.name}</h3>
               </div>
-              <p className="card-blurb">{cake.blurb}</p>
+              <p className="card-blurb">{cake.description}</p>
               <div className="card-meta">
                 <span>{cake.serves}</span>
                 <span>{cake.notes.join(" · ")}</span>
@@ -215,15 +203,14 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
               <button
                 className="btn btn--card"
                 type="button"
-                onClick={() => onInquire(cake)}
+                onClick={() => enquireOnWhatsApp(cake)}
               >
-                Inquire about this cake
+                WhatsApp enquiry
                 <Arrow />
               </button>
             </div>
           </article>
         ))}
-
       </div>
 
       <div className="cards-foot">
@@ -240,12 +227,9 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
       </div>
 
       <div className="flight" ref={cloneRef} aria-hidden="true">
-        <div
-          className="cake-disc flight-disc"
-          style={{ background: cakesList[0].palette.disc }}
-        >
+        <div className="cake-disc flight-disc">
           <div className="cake-art">
-            <CakeArt variant="velvet" />
+            <img src="/assets/strwbary.webp" alt="" draggable={false} />
           </div>
           <span className="cake-sheen" aria-hidden="true" />
           <span className="cake-rim" aria-hidden="true" />

@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { cakes, type Cake } from "../data";
-import CakeArt from "./CakeArt";
+import { cakesList } from "../data";
 import Arrow from "./Arrow";
 
 interface Props {
   open: boolean;
-  cake: Cake | "bespoke" | null;
+  cake: string | "bespoke";
   onClose: () => void;
 }
 
@@ -25,7 +24,7 @@ const emptyForm: FormState = {
   name: "",
   email: "",
   phone: "",
-  cake: "",
+  cake: cakesList[0].name,
   date: "",
   occasion: "",
   message: "",
@@ -51,7 +50,7 @@ export default function InquiryModal({ open, cake, onClose }: Props) {
   const timer = useRef<number | undefined>(undefined);
 
   const selected = useMemo(
-    () => cakes.find((item) => item.id === form.cake) ?? null,
+    () => cakesList.find((item) => item.name === form.cake) ?? null,
     [form.cake],
   );
 
@@ -61,10 +60,7 @@ export default function InquiryModal({ open, cake, onClose }: Props) {
     setErrors([]);
     setForm((current) => ({
       ...current,
-      cake:
-        cake === "bespoke"
-          ? "bespoke"
-          : (cake?.id ?? current.cake ?? cakes[0].id),
+      cake: cake === "bespoke" ? "bespoke" : cake || current.cake || cakesList[0].name,
     }));
     restoreFocus.current = document.activeElement as HTMLElement | null;
     const { overflow, paddingRight } = document.body.style;
@@ -254,8 +250,8 @@ export default function InquiryModal({ open, cake, onClose }: Props) {
                     value={form.cake}
                     onChange={update("cake")}
                   >
-                    {cakes.map((item) => (
-                      <option value={item.id} key={item.id}>
+                    {cakesList.map((item) => (
+                      <option value={item.name} key={item.name}>
                         {item.name}
                       </option>
                     ))}
@@ -276,7 +272,7 @@ export default function InquiryModal({ open, cake, onClose }: Props) {
               {selected && (
                 <div className="modal-flavour" aria-hidden="true">
                   <div className="modal-flavour-disc">
-                    <CakeArt variant={selected.id} />
+                    <img src={selected.image} alt="" />
                   </div>
                   <div>
                     <strong>{selected.name}</strong>

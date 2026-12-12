@@ -341,59 +341,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
               little drama. Choose your muse — we&apos;ll bring the occasion.
             </p>
 
-            <div className="hero-flavours">
-              {HERO_STATES.map((id, index) => {
-                const cake = cakeById(id);
-                const isFinal = index === 3;
-                return (
-                  <article
-                    className="flavour"
-                    data-flavour={index}
-                    key={`${id}-${index}`}
-                  >
-                    {/* <div className="flavour-meta">
-                      <span className="flavour-index">
-                        {String((index % 3) + 1).padStart(2, "0")}
-                      </span>
-                      <span className="flavour-tag">
-                        {isFinal ? "Signature · since 2019" : cake.tag}
-                      </span>
-                      <span className="flavour-dots" aria-hidden="true">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                    </div> */}
-
-                    <h2>{cake.name}</h2>
-                    <p className="flavour-desc">{cake.description}</p>
-
-                    {/* <div className="notes">
-                      {cake.notes.map((note, noteIndex) => (
-                        <span key={note}>
-                          {note}
-                          {noteIndex < cake.notes.length - 1 && (
-                            <i aria-hidden="true">·</i>
-                          )}
-                        </span>
-                      ))}
-                    </div> */}
-
-                    <div className="flavour-actions">
-                
-                      <button
-                        className="btn btn--ghost"
-                        type="button"
-                        onClick={() => onInquire(cake)}
-                      >
-                        Inquire
-                        <Arrow />
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+           
           </div>
 
           <div className="stage" ref={stageRef}>
@@ -445,7 +393,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
                   >
                     <div
                       className="cake-disc"
-                      style={{ background: cake.palette.disc }}
+                      // style={{ background: cake.palette.disc }}
                     >
                       <div className="cake-art">
                         <CakeArt variant={cake.id} />
@@ -455,27 +403,6 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
                       <span className="cake-veil" aria-hidden="true" />
                     </div>
 
-                    <div className="cake-chips">
-                      {cake.ingredients.map((ingredient, chipIndex) => (
-                        <div
-                          className={`chip chip--${chipIndex}`}
-                          key={ingredient.label}
-                        >
-                          <div className="chip-float">
-                            <div
-                              className="chip-inner"
-                              style={{ background: cake.palette.chip }}
-                            >
-                              <IngredientIcon
-                                name={ingredient.icon}
-                                className="chip-icon"
-                              />
-                              <span>{ingredient.label}</span>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
                   </div>
                 ))}
               </div>

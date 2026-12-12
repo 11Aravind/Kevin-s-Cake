@@ -1127,11 +1127,11 @@ html[data-theme="light"] .page {
   border-radius: 50%;
   overflow: hidden;
   isolation: isolate;
-  box-shadow:
+  /* box-shadow:
     inset 0 0 0 1px rgba(244, 234, 217, 0.12),
     inset 0 40px 90px rgba(0, 0, 0, 0.35),
     inset 0 -30px 70px rgba(0, 0, 0, 0.4),
-    0 30px 70px rgba(0, 0, 0, 0.45);
+    0 30px 70px rgba(0, 0, 0, 0.45); */
 }
 
 .card-glow {
@@ -1297,10 +1297,8 @@ html[data-theme="light"] .page {
 }
 
 .flight-disc {
-  box-shadow:
-    inset 0 0 0 1px rgba(244, 234, 217, 0.16),
-    inset 0 40px 90px rgba(0, 0, 0, 0.35),
-    0 40px 90px rgba(0, 0, 0, 0.65);
+  box-shadow: none;
+  background: transparent;
 }
 
 /* ---------- atelier ---------- */
