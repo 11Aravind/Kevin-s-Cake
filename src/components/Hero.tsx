@@ -3,7 +3,6 @@ import { gsap, ScrollTrigger } from "../gsap";
 import { cakeById, animationCakes, heroOrder, type Cake, type CakeId } from "../data";
 import { useMediaQuery } from "../useMediaQuery";
 import CakeArt from "./CakeArt";
-import IngredientIcon from "./IngredientIcon";
 import Arrow from "./Arrow";
 
 interface Props {
