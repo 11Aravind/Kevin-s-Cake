@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "../gsap";
 import { cakesList } from "../data";
+import { useMediaQuery } from "../useMediaQuery";
 import { enquireOnWhatsApp } from "../whatsapp";
 import Arrow from "./Arrow";
 
@@ -8,18 +9,30 @@ interface Props {
   reducedMotion: boolean;
 }
 
-const INITIAL_VISIBLE_CAKES = 8;
+const DESKTOP_VISIBLE_CAKES = 8;
+const MOBILE_VISIBLE_CAKES = 4;
 
 export default function Collection({ reducedMotion }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const cloneRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const [showAll, setShowAll] = useState(false);
+  const compact = useMediaQuery("(max-width: 900px)");
+  const initialVisible = compact
+    ? MOBILE_VISIBLE_CAKES
+    : DESKTOP_VISIBLE_CAKES;
+  const prevCompact = useRef(compact);
+
+  useEffect(() => {
+    if (prevCompact.current === compact) return;
+    prevCompact.current = compact;
+    setShowAll(false);
+  }, [compact]);
 
   const visibleCakes = showAll
     ? cakesList
-    : cakesList.slice(0, INITIAL_VISIBLE_CAKES);
-  const remainingCount = Math.max(0, cakesList.length - INITIAL_VISIBLE_CAKES);
+    : cakesList.slice(0, initialVisible);
+  const remainingCount = Math.max(0, cakesList.length - initialVisible);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -161,7 +174,7 @@ export default function Collection({ reducedMotion }: Props) {
       <div className="cards">
         {visibleCakes.map((cake, index) => (
           <article
-            className={`card card--${index + 1}${index >= INITIAL_VISIBLE_CAKES ? " card--extra" : ""}`}
+            className={`card card--${index + 1}${index >= initialVisible ? " card--extra" : ""}`}
             key={cake.name}
             ref={(element) => {
               cardRefs.current[index] = element;

@@ -40,68 +40,6 @@ export default function Atelier() {
           ))}
         </div>
       </div>
-
-      <div className="atelier-wrap">
-        <div className="atelier-head" data-reveal>
-          <div>
-            <p className="eyebrow">
-              <span className="eyebrow-mark" aria-hidden="true" />
-              The atelier
-            </p>
-            <h2>
-              Butter, patience,
-              <br />
-              <em>and a little obsession.</em>
-            </h2>
-          </div>
-
-          <div className="atelier-logo">
-            <img src="/logo.png" alt="Kevin's Bakes & Cakes" />
-          </div>
-        </div>
-
-        <div className="atelier-grid">
-          <p className="atelier-lede" data-reveal>
-            We are a two-person atelier with one rule: if it isn&apos;t worth
-            cutting into, it isn&apos;t worth making. Every cake is baked the
-            morning it&apos;s collected, layered by hand, and finished
-            <em> like it&apos;s the only one.</em>
-          </p>
-
-          <div className="atelier-body" data-reveal>
-            <p>
-              No industrial mixes, no freezer shortcuts. Just cultured butter,
-              single-origin cocoa, fruit from the morning market and a
-              stubbornness about the details nobody will notice — until they
-              taste it.
-            </p>
-
-            <div className="stats">
-              <div className="stat">
-                <strong>48h</strong>
-                <span>Notice for bespoke orders</span>
-              </div>
-              <div className="stat">
-                <strong>12</strong>
-                <span>Maximum cakes per week</span>
-              </div>
-              <div className="stat">
-                <strong>100%</strong>
-                <span>Butter, never shortcuts</span>
-              </div>
-            </div>
-
-            <button
-              className="link-btn"
-              type="button"
-              onClick={() => enquireOnWhatsApp()}
-            >
-              Commission something
-              <Arrow />
-            </button>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

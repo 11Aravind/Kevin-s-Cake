@@ -80,16 +80,6 @@ export default function LocationSection() {
               </p>
             </div>
 
-            <a
-              className="btn btn--solid visit-cta"
-              href={GOOGLE_MAPS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get directions
-              <Arrow />
-            </a>
-
             <div className="visit-licence">
               <img
                 src="/fssai.png"
