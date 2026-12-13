@@ -4,6 +4,7 @@ import { animationCakes, cakesList } from "./data";
 import { useTheme } from "./useTheme";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import Story from "./components/Story";
 import Collection from "./components/Collection";
 import Atelier from "./components/Atelier";
 import LocationSection from "./components/LocationSection";
@@ -108,6 +109,8 @@ export default function App() {
           reducedMotion={reducedMotion}
           onInquire={openInquiry}
         />
+
+        <Story />
 
         <Collection reducedMotion={reducedMotion} onInquire={openInquiry} />
 

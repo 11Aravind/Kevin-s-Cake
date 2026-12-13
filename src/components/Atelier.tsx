@@ -5,12 +5,26 @@ interface Props {
 }
 
 const marqueeItems = [
-  "Small batch",
-  "Real butter",
-  "Made to order",
-  "Hand finished",
-  "No shortcuts",
-];
+  "Strawberry",
+  "Red Velvet",
+  "Chocolate",
+  "Butterscotch",
+  "Black Forest",
+  "White Forest",
+  "Mango",
+  "Vanilla Velvet",
+  "Blueberry",
+  "Caramel Coffee",
+  "Choco Nut",
+  "Chocolate Truffle",
+  "Milky Nutty",
+  "Nutty Bubble",
+  "Pistachio",
+  "Rainbow",
+  "Spanish Delight",
+  "Vancho",
+  "Vanilla Delight"
+]
 
 export default function Atelier({ onInquire }: Props) {
   return (
@@ -44,21 +58,8 @@ export default function Atelier({ onInquire }: Props) {
             </h2>
           </div>
 
-          <div className="atelier-seal" aria-hidden="true">
-            <svg viewBox="0 0 200 200">
-              <defs>
-                <path
-                  id="seal-path"
-                  d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"
-                />
-              </defs>
-              <text className="seal-text">
-                <textPath href="#seal-path" startOffset="0%">
-                  MADE BY HAND · MADE TO ORDER · MAISON VELVET · ATELIER ·
-                </textPath>
-              </text>
-            </svg>
-            <span className="seal-core">MV</span>
+          <div className="atelier-logo">
+            <img src="/logo.png" alt="Kevin's Bakes & Cakes" />
           </div>
         </div>
 

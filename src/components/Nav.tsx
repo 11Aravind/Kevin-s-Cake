@@ -34,6 +34,7 @@ export default function Nav({ theme, onToggleTheme, onOrder }: Props) {
       </a>
 
       <nav className="nav-links" aria-label="Primary">
+        <a href="#story">Story</a>
         <a href="#collection">Cakes</a>
         <a href="#atelier">About</a>
       </nav>

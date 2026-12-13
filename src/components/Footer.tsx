@@ -27,8 +27,8 @@ export default function Footer({ onInquire }: Props) {
 
       <div className="footer-grid">
         <div className="footer-brand">
-          <span className="brand-monogram" aria-hidden="true">
-            KB
+          <span className="footer-logo">
+            <img src="/logo.png" alt="Kevin's Bakes & Cakes" />
           </span>
           <p>
             Kevin&apos;s Bakes &amp; Cakes — birthday &amp; anniversary cakes,

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "../gsap";
 import { cakesList, type CardCake } from "../data";
-import { useMediaQuery } from "../useMediaQuery";
 import Arrow from "./Arrow";
 
 interface Props {
@@ -23,7 +22,6 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const cloneRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
-  const compact = useMediaQuery("(max-width: 900px)");
   const [showAll, setShowAll] = useState(false);
 
   const visibleCakes = showAll
@@ -35,19 +33,13 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
     const section = sectionRef.current;
     if (!section) return;
     const clone = cloneRef.current;
-    const heroImage = "/assets/strwbary.webp"; // matches the hero velvet cake visual
-    const targetIndex = Math.max(
-      0,
-      cakesList.findIndex((cake) => cake.image === heroImage),
-    );
-    const cardOne = cardRefs.current[targetIndex];
-    const cardArt = cardOne?.querySelector<HTMLElement>(".card-art");
-    const target = cardOne?.querySelector<HTMLElement>(".card-disc");
-    const heroCake = document.querySelector<HTMLElement>(
-      '[data-hero-cake="velvet"]',
-    );
-    const source = heroCake?.querySelector<HTMLElement>(".cake-disc");
-    const heroInner = document.querySelector<HTMLElement>(".hero-inner");
+    const cloneImg = clone?.querySelector<HTMLImageElement>("img");
+    const story = document.querySelector<HTMLElement>(".story");
+    const storyDisc = document.querySelector<HTMLElement>("[data-story-disc]");
+    const storyImg = storyDisc?.querySelector<HTMLImageElement>("img");
+    const firstCard = cardRefs.current[0];
+    const cardArt = firstCard?.querySelector<HTMLElement>(".card-art");
+    const target = firstCard?.querySelector<HTMLElement>(".card-disc");
 
     const ctx = gsap.context(() => {
       if (!reducedMotion) {
@@ -90,11 +82,18 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
         clone.style.width = "";
         clone.style.height = "";
       }
-      if (heroCake) heroCake.style.opacity = "";
+      if (storyDisc) storyDisc.style.opacity = "";
       if (cardArt) cardArt.style.opacity = "1";
     };
 
-    if (!reducedMotion && clone && cardArt && target && heroCake && source) {
+    // The cake perched in the Our Story section flies down into the first
+    // collection card as the cards scroll into view.
+    if (!reducedMotion && clone && cardArt && target && storyDisc) {
+      if (cloneImg && storyImg) {
+        const src = storyImg.getAttribute("src");
+        if (src) cloneImg.src = src;
+      }
+
       cardArt.style.opacity = "0";
       clone.style.display = "none";
 
@@ -103,14 +102,14 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
         const targetRect = target.getBoundingClientRect();
 
         if (p <= 0.002) {
-          heroCake.style.opacity = "";
+          storyDisc.style.opacity = "";
           cardArt.style.opacity = "0";
           clone.style.display = "none";
           return;
         }
 
         if (p >= 0.999) {
-          heroCake.style.opacity = "0";
+          storyDisc.style.opacity = "";
           cardArt.style.opacity = "1";
           clone.style.display = "none";
           return;
@@ -118,18 +117,10 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
 
         if (!targetRect.width) return;
 
-        // Keep the resting position stable after the hero pin ends.
-        const liveRect = source.getBoundingClientRect();
-        const innerRect = heroInner?.getBoundingClientRect();
-        const startRect = {
-          left: liveRect.left,
-          top: innerRect ? liveRect.top - innerRect.top : liveRect.top,
-          width: liveRect.width,
-          height: liveRect.height,
-        };
+        const startRect = storyDisc.getBoundingClientRect();
         if (!startRect.width) return;
 
-        heroCake.style.opacity = "0";
+        storyDisc.style.opacity = "0";
         cardArt.style.opacity = "0";
         clone.style.display = "block";
 
@@ -142,7 +133,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
         const centerX = fromX + (toX - fromX) * eased;
         const centerY = fromY + (toY - fromY) * eased;
         const scale = 1 + (targetRect.width / startRect.width - 1) * eased;
-        const rotation = Math.sin(Math.PI * p) * 6;
+        const rotation = Math.sin(Math.PI * p) * 8;
         const size = startRect.width;
 
         clone.style.width = `${size}px`;
@@ -153,9 +144,9 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
       };
 
       const st = ScrollTrigger.create({
-        trigger: section.querySelector(".cards") ?? section,
-        start: "top bottom",
-        end: "top 28%",
+        trigger: story ?? section.querySelector(".cards") ?? section,
+        start: "bottom 85%",
+        end: "bottom 26%",
         invalidateOnRefresh: true,
         onUpdate: (self) => apply(self.progress),
         onRefresh: (self) => apply(self.progress),
@@ -171,7 +162,7 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
       ctx.revert();
       reset();
     };
-  }, [compact, reducedMotion]);
+  }, [reducedMotion]);
 
   return (
     <section className="collection" id="collection" ref={sectionRef}>

@@ -1,29 +1,21 @@
 import Arrow from "./Arrow";
 
 const GOOGLE_MAPS_URL = "https://share.google/tp68KYR1WJFXTHQUb";
+const MAP_EMBED_URL =
+  "https://www.google.com/maps?q=Kevin%27s+Bakes+%26+Cakes%2C+Muthupilakkadu+East+P.O&output=embed";
 
-const offerings = [
-  {
-    title: "Birthday & Anniversary Cakes",
-    detail: "Custom celebration tiers & classic flavours baked fresh to order.",
-  },
-  {
-    title: "Pastries",
-    detail: "Soft sponge slices layered with fresh cream and rich glazes.",
-  },
-  {
-    title: "Doughnuts",
-    detail: "Golden, pillowy doughnuts finished with chocolate and sugar glazes.",
-  },
-  {
-    title: "Cookies",
-    detail: "Crisp-edged, buttery cookies baked in small batches daily.",
-  },
+const PHONES = [
+  { label: "90616 96736", tel: "+919061696736" },
+  { label: "99469 72228", tel: "+919946972228" },
 ];
 
 export default function LocationSection() {
   return (
-    <section className="location-section" id="location" aria-label="Location and offerings">
+    <section
+      className="location-section"
+      id="location"
+      aria-label="Location and contact"
+    >
       <div className="location-wrap">
         <div className="location-head" data-reveal>
           <div>
@@ -32,90 +24,131 @@ export default function LocationSection() {
               Visit the bakery · Muthupilakkadu East P.O
             </p>
             <h2>
-              Find us &amp; what
+              Find us &amp;
               <br />
-              <em>we bake daily.</em>
+              <em>say hello.</em>
             </h2>
           </div>
           <p className="location-copy">
-            From celebration cakes to everyday sweet cravings, visit Kevin&apos;s
-            Bakes &amp; Cakes at Muthupilakkadu East P.O or tap the map card
-            below for directions.
+            Drop by Kevin&apos;s Bakes &amp; Cakes for celebration cakes,
+            pastries, doughnuts and cookies baked fresh daily. Call ahead, or
+            open the map for turn-by-turn directions.
           </p>
         </div>
 
-        <div className="location-grid">
-          <div className="location-offerings" data-reveal>
-            <div className="offerings-grid">
-              {offerings.map((item, index) => (
-                <article className="offering-card" key={item.title}>
-                  <span className="offering-num">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                </article>
-              ))}
+        <div className="visit" data-reveal>
+          <div className="visit-card">
+            <div className="visit-intro">
+              <span className="visit-kicker">The bakery</span>
+              <p className="visit-name">
+                Kevin&apos;s Bakes &amp; Cakes
+                <span>Muthupilakkadu East P.O · Kerala 690520</span>
+              </p>
             </div>
 
-            <div className="location-meta-bar">
-              <div className="location-meta-item">
-                <span className="location-meta-label">Call / WhatsApp</span>
-                <div className="location-phones">
-                  <a href="tel:+919061696736">90616 96736</a>
-                  <span aria-hidden="true">·</span>
-                  <a href="tel:+919946972228">99469 72228</a>
-                </div>
+            <div className="visit-call">
+              <span className="visit-kicker">Call or WhatsApp</span>
+              <div className="visit-phones">
+                {PHONES.map((phone) => (
+                  <a
+                    className="visit-phone"
+                    href={`tel:${phone.tel}`}
+                    key={phone.tel}
+                    aria-label={`Call or WhatsApp ${phone.label}`}
+                  >
+                    <span className="visit-phone-num">{phone.label}</span>
+                    <span className="visit-phone-icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        focusable="false"
+                      >
+                        <path
+                          d="M21 16.9v2.6a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.8 9.3a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.7a2 2 0 0 1 1.7 2Z"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </a>
+                ))}
               </div>
-              <div className="location-meta-item">
-                <span className="location-meta-label">FSSAI Reg. No</span>
-                <span className="location-meta-value">21322142000332</span>
-              </div>
+              <p className="visit-hint">
+                Tap a number to call — WhatsApp on both lines.
+              </p>
+            </div>
+
+            <a
+              className="btn btn--solid visit-cta"
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get directions
+              <Arrow />
+            </a>
+
+            <div className="visit-licence">
+              <img
+                src="/fssai.png"
+                alt="FSSAI"
+                width="76"
+                height="39"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="visit-licence-copy">
+                <span className="visit-kicker">FSSAI licensed</span>
+                <strong>21322142000332</strong>
+              </span>
             </div>
           </div>
 
-          <a
-            className="location-map-card"
-            href={GOOGLE_MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open Kevin's Bakes & Cakes, Muthupilakkadu East P.O in Google Maps"
-            data-reveal
-          >
-            <div className="location-map-grid" aria-hidden="true" />
-            <div className="location-map-glow" aria-hidden="true" />
+          <div className="visit-map">
+            <iframe
+              title="Map showing Kevin's Bakes & Cakes, Muthupilakkadu East P.O"
+              src={MAP_EMBED_URL}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
 
-            <div className="location-map-top">
-              <span className="location-map-badge">Google Maps</span>
-              <span className="location-map-pin" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                  <circle
-                    cx="12"
-                    cy="9.5"
-                    r="2.4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                </svg>
-              </span>
-            </div>
-
-            <div className="location-map-body">
-              <span className="location-map-eyebrow">Tap to navigate</span>
-              <h3>Kevin&apos;s Bakes &amp; Cakes</h3>
-              <p>Muthupilakkadu East P.O</p>
-            </div>
-
-            <div className="location-map-foot">
-              <span>Open in Google Maps</span>
-              <Arrow />
-            </div>
-          </a>
+          <div className="visit-foot">
+            <span className="visit-foot-addr">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+                <circle
+                  cx="12"
+                  cy="10"
+                  r="2.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+              </svg>
+              Muthupilakkadu East P.O
+            </span>
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Google Maps
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
