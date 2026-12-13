@@ -1,6 +1,5 @@
 import Arrow from "./Arrow";
 
-const highlights = ["Small batch", "Real butter", "Made to order"];
 
 export default function Story() {
   return (
@@ -14,31 +13,22 @@ export default function Story() {
             </p>
 
             <h2>
-              A small kitchen,
+              Baked from home,
               <br />
-              <em>a big obsession.</em>
+              <em>crafted with love.</em>
             </h2>
 
             <p className="story-lede">
-              Kevin&apos;s Bakes &amp; Cakes began with one home oven, a
-              well-worn whisk and a stubborn belief that a celebration deserves
-              better than a supermarket cake.
+              Kevin&apos;s Bakes &amp; Cakes began in a home kitchen in Muthupilakkadu with a simple belief—that every celebration in Poruvazhy deserves a cake made fresh from scratch, never off a bakery shelf
             </p>
 
             <div className="story-body">
               <p>
-                Today we still bake in small batches — real butter, fresh cream,
-                fruit from the morning market — and finish every cake by hand.
-                No industrial mixes, no freezer shortcuts. Just the kind of cake
-                you remember long after the candles are blown out.
+                As an FSSAI-registered home bakery, we bake every cake, pastry, doughnut, and cookie strictly to order. From rich classics to custom birthday and anniversary designs, we use quality ingredients and zero shortcuts—delivering homemade freshness you remember long after the candles are blown out
               </p>
             </div>
 
-            <ul className="story-list" aria-label="What we promise">
-              {highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+
 
             <div className="story-actions">
               <a className="btn btn--solid story-cta" href="#collection">
