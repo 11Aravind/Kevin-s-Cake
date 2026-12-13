@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "../gsap";
-import { cakeById, animationCakes, heroOrder, type Cake, type CakeId } from "../data";
+import { cakeById, animationCakes, heroOrder, type CakeId } from "../data";
 import { useMediaQuery } from "../useMediaQuery";
+import { enquireOnWhatsApp } from "../whatsapp";
 import CakeArt from "./CakeArt";
 import Arrow from "./Arrow";
 import EnquireButton from "./EnquireButton";
@@ -9,7 +10,6 @@ import EnquireButton from "./EnquireButton";
 interface Props {
   ready: boolean;
   reducedMotion: boolean;
-  onInquire: (cake: Cake) => void;
 }
 
 type SlotName = "left" | "center" | "right";
@@ -37,7 +37,7 @@ function slotFor(cakeIndex: number, state: number): SlotName {
   return rel === 0 ? "center" : rel === 1 ? "right" : "left";
 }
 
-export default function Hero({ ready, reducedMotion, onInquire }: Props) {
+export default function Hero({ ready, reducedMotion }: Props) {
   const heroRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -342,7 +342,7 @@ export default function Hero({ ready, reducedMotion, onInquire }: Props) {
 
             <div className="hero-actions">
 
-              <EnquireButton onClick={() => onInquire(animationCakes[0])} />
+              <EnquireButton onClick={() => enquireOnWhatsApp()} />
 
             </div>
 

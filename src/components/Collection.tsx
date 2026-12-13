@@ -1,24 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "../gsap";
-import { cakesList, type CardCake } from "../data";
+import { cakesList } from "../data";
+import { enquireOnWhatsApp } from "../whatsapp";
 import Arrow from "./Arrow";
 
 interface Props {
   reducedMotion: boolean;
-  onInquire: (cake: CardCake | "bespoke") => void;
 }
 
-const WHATSAPP_NUMBER = "918848310248";
 const INITIAL_VISIBLE_CAKES = 8;
 
-function enquireOnWhatsApp(cake: CardCake) {
-  const imageUrl = new URL(cake.image, window.location.origin).toString();
-  const message = `Hi, I would like to enquire about this cake.\n\nCake: ${cake.name}\nImage: ${imageUrl}`;
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-
-export default function Collection({ reducedMotion, onInquire }: Props) {
+export default function Collection({ reducedMotion }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const cloneRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
@@ -231,19 +223,6 @@ export default function Collection({ reducedMotion, onInquire }: Props) {
           </button>
         </div>
       )}
-
-      {/* <div className="cards-foot">
-        <span>Each cake serves 10–14</span>
-        <span>48 hours&apos; notice for bespoke orders</span>
-        <button
-          className="link-btn"
-          type="button"
-          onClick={() => onInquire("bespoke")}
-        >
-          Not sure? Start an inquiry
-          <Arrow />
-        </button>
-      </div> */}
 
       <div className="flight" ref={cloneRef} aria-hidden="true">
         <div className="cake-disc flight-disc">

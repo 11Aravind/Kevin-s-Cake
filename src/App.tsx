@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "./gsap";
-import { animationCakes, cakesList } from "./data";
 import { useTheme } from "./useTheme";
+import { enquireOnWhatsApp } from "./whatsapp";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Story from "./components/Story";
@@ -9,7 +9,6 @@ import Collection from "./components/Collection";
 import Atelier from "./components/Atelier";
 import LocationSection from "./components/LocationSection";
 import Footer from "./components/Footer";
-import InquiryModal from "./components/InquiryModal";
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() =>
@@ -32,10 +31,6 @@ export default function App() {
   const reducedMotion = useReducedMotion();
   const { theme, toggleTheme } = useTheme();
   const [ready, setReady] = useState(false);
-  const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [inquiryCake, setInquiryCake] = useState<string | "bespoke">(
-    cakesList[0].name,
-  );
   const revealRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -77,20 +72,6 @@ export default function App() {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const openInquiry = useCallback(
-    (cake?: { name: string } | "bespoke" | null) => {
-      if (cake === "bespoke") {
-        setInquiryCake("bespoke");
-      } else {
-        setInquiryCake(cake?.name ?? cakesList[0].name);
-      }
-      setInquiryOpen(true);
-    },
-    [],
-  );
-
-  const closeInquiry = useCallback(() => setInquiryOpen(false), []);
-
   return (
     <div className="page" ref={revealRef}>
       <a className="skip-link" href="#collection">
@@ -100,32 +81,22 @@ export default function App() {
       <Nav
         theme={theme}
         onToggleTheme={toggleTheme}
-        onOrder={() => openInquiry(cakesList[0])}
+        onEnquire={() => enquireOnWhatsApp()}
       />
 
       <main>
-        <Hero
-          ready={ready}
-          reducedMotion={reducedMotion}
-          onInquire={openInquiry}
-        />
+        <Hero ready={ready} reducedMotion={reducedMotion} />
 
         <Story />
 
-        <Collection reducedMotion={reducedMotion} onInquire={openInquiry} />
+        <Collection reducedMotion={reducedMotion} />
 
-        <Atelier onInquire={() => openInquiry(cakesList[0])} />
+        <Atelier />
 
         <LocationSection />
 
-        <Footer onInquire={() => openInquiry(cakesList[0])} />
+        <Footer />
       </main>
-
-      <InquiryModal
-        open={inquiryOpen}
-        cake={inquiryCake}
-        onClose={closeInquiry}
-      />
 
       <div className="grain" aria-hidden="true" />
     </div>

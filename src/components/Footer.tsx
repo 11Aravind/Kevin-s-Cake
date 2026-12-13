@@ -1,12 +1,9 @@
-import Arrow from "./Arrow";
-
-interface Props {
-  onInquire: () => void;
-}
+import EnquireButton from "./EnquireButton";
+import { enquireOnWhatsApp } from "../whatsapp";
 
 const GOOGLE_MAPS_URL = "https://share.google/tp68KYR1WJFXTHQUb";
 
-export default function Footer({ onInquire }: Props) {
+export default function Footer() {
   return (
     <footer className="footer" id="contact">
       <div className="footer-cta" data-reveal>
@@ -19,10 +16,11 @@ export default function Footer({ onInquire }: Props) {
           <br />
           <em>worth cutting into.</em>
         </h2>
-        <button className="btn btn--solid btn--lg" type="button" onClick={onInquire}>
-          Start an inquiry
-          <Arrow />
-        </button>
+        <EnquireButton
+          className="btn--lg"
+          label="Enquire on WhatsApp"
+          onClick={() => enquireOnWhatsApp()}
+        />
       </div>
 
       <div className="footer-grid">

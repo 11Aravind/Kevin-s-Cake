@@ -1,8 +1,5 @@
 import Arrow from "./Arrow";
-
-interface Props {
-  onInquire: () => void;
-}
+import { enquireOnWhatsApp } from "../whatsapp";
 
 const marqueeItems = [
   "Strawberry",
@@ -26,7 +23,7 @@ const marqueeItems = [
   "Vanilla Delight"
 ]
 
-export default function Atelier({ onInquire }: Props) {
+export default function Atelier() {
   return (
     <section className="atelier" id="atelier">
       <div className="marquee" aria-hidden="true">
@@ -94,7 +91,11 @@ export default function Atelier({ onInquire }: Props) {
               </div>
             </div>
 
-            <button className="link-btn" type="button" onClick={onInquire}>
+            <button
+              className="link-btn"
+              type="button"
+              onClick={() => enquireOnWhatsApp()}
+            >
               Commission something
               <Arrow />
             </button>

@@ -6,10 +6,10 @@ import type { Theme } from "../useTheme";
 interface Props {
   theme: Theme;
   onToggleTheme: () => void;
-  onOrder: () => void;
+  onEnquire: () => void;
 }
 
-export default function Nav({ theme, onToggleTheme, onOrder }: Props) {
+export default function Nav({ theme, onToggleTheme, onEnquire }: Props) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function Nav({ theme, onToggleTheme, onOrder }: Props) {
       </nav>
       <div className="nav-actions">
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-        <EnquireButton className="nav-cta" onClick={onOrder} />
+        <EnquireButton className="nav-cta" onClick={onEnquire} />
       </div>
     </header>
   );
